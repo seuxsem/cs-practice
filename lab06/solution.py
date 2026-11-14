@@ -45,9 +45,9 @@ def human_size(n_bytes):
     else:
         return str(round(size, 1)) + ' ' + units[i]
 
-# {"pdf": 1, "txt": 1, "png": 1, "": 1}
-# deepest_path(paths)         # "docs/img/logo.png"
+print(count_by_extension(paths)) # {"pdf": 1, "txt": 1, "png": 1, "": 1}
+print(deepest_path(paths))       # "docs/img/logo.png"
 
-# human_size(900)             # "900 Б"
-# human_size(1536)            # "1.5 КБ"
-# human_size(5 * 1024 * 1024) # "5.0 МБ"
+print(human_size(900))           # "900 Б"
+print(human_size(1536))          # "1.5 КБ"
+print(human_size(5 * 1024 * 1024))  # "5.0 МБ"
