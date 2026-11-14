@@ -11,6 +11,24 @@ def count_by_extension(paths):
     return extensions
 
 
+def deepest_path(paths):
+
+    if len(paths) == 0:
+        return ""
+    
+    deepest = paths[0]
+    max_depth = deepest.count('/')
+
+    for path in paths:
+        depth = path.count('/')
+        if depth > max_depth:
+            deepest = path
+            max_depth = depth
+
+        if depth == max_depth and path < deepest:
+            deepest = path
+
+    return deepest
 
 # {"pdf": 1, "txt": 1, "png": 1, "": 1}
 # deepest_path(paths)         # "docs/img/logo.png"
