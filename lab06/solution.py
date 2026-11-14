@@ -30,6 +30,21 @@ def deepest_path(paths):
 
     return deepest
 
+
+def human_size(n_bytes):
+
+    units = ['Б', 'КБ', 'МБ', 'ГБ', 'ТБ']
+    size = n_bytes
+    i = 0
+
+    while size >= 1024 and i < 4:
+        size = size / 1024
+        i = i + 1
+    if i == 0:
+        return str(size) + ' ' + units[i]
+    else:
+        return str(round(size, 1)) + ' ' + units[i]
+
 # {"pdf": 1, "txt": 1, "png": 1, "": 1}
 # deepest_path(paths)         # "docs/img/logo.png"
 
