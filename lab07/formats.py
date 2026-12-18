@@ -11,4 +11,38 @@ def csv_to_records(text):
     return data
 
 
+def parse_settings(lines):
+    records = {}
+    for line in lines:
+        if line[0] == '#':
+            continue
+        key, value = line.split(':')
+        records[key] = value.strip()
+    return records
+        
+
+
+
+
+
+
+
+
+
+
+yaml = [
+    "# отчёт", 
+    "title: Отчёт за март", 
+    "decimals: 1", 
+    "active: true", 
+    "columns:"]
+
+
+
+
+
 print(csv_to_records("id,город/n1,Азов/n2,Шахты"))
+
+
+print(parse_settings(yaml))
+# , "  - город", "  - цена"
