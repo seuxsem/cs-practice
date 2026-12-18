@@ -22,5 +22,3 @@ print(skipped)
 print(best_temp)
 
 
-if __name__ == "__main__":
-    main()
