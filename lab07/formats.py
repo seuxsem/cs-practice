@@ -70,6 +70,8 @@ def parse_settings(lines):
                 else:
                     try:
                         value = float(value.replace(',', '.'))
+                        if value.is_integer():
+                            value = int(value)
                     except ValueError:
                         pass
 
