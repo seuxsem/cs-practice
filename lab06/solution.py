@@ -1,18 +1,19 @@
-paths = ["docs/report.PDF", "notes.txt", "docs/img/logo.png", "Makefile"]
-
 def count_by_extension(paths):
     extensions = {}
+
     for path in paths:
-        if '.' in path:
-            extension = path.split('.')[-1].lower()
+        filename = path.rsplit('/', 1)[-1]
+        dot_index = filename.rfind('.')
+        if dot_index > 0:
+            extension = filename.split('.')[-1].lower()
         else:
-            extension = ''
+            extension = ""
         extensions[extension] = extensions.get(extension, 0) + 1
+
     return extensions
 
 
 def deepest_path(paths):
-
     if len(paths) == 0:
         return ""
     
@@ -30,7 +31,6 @@ def deepest_path(paths):
 
     return deepest
 
-
 def human_size(n_bytes):
 
     units = ['Б', 'КБ', 'МБ', 'ГБ', 'ТБ']
@@ -43,11 +43,16 @@ def human_size(n_bytes):
     if i == 0:
         return str(size) + ' ' + units[i]
     else:
-        return str(round(size, 1)) + ' ' + units[i]
+        return f'{size:.1f} {units[i]}'
+    
 
-print(count_by_extension(paths)) # {"pdf": 1, "txt": 1, "png": 1, "": 1}
-print(deepest_path(paths))       # "docs/img/logo.png"
+if __name__ == '__main__':
+    paths = ["docs/report.PDF", "notes.txt", "docs/img/logo.png", "Makefile"]
 
-print(human_size(900))           # "900 Б"
-print(human_size(1536))          # "1.5 КБ"
-print(human_size(5 * 1024 * 1024))  # "5.0 МБ"
+    print(count_by_extension(paths))   # {"pdf": 1, "txt": 1, "png": 1, "": 1}
+
+    print(deepest_path(paths))         # "docs/img/logo.png"
+
+    print(human_size(900))             # "900 Б"
+    print(human_size(1536))            # "1.5 КБ"
+    print(human_size(5 * 1024 * 1024)) # "5.0 МБ"
