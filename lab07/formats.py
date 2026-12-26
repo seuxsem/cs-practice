@@ -1,48 +1,103 @@
+import json
+
+
 def csv_to_records(text):
-    data = []
-    head, *lines = text.split('/n')
-    head = head.split(',')
-    for line in lines:
-        line = line.split(',')
+    if text.strip() == '':
+        return []
+
+    lines = text.strip().split('\n')
+    names = lines[0].split(',')
+    records = []
+
+    for i in range(len(names)):
+        names[i] = names[i].strip()
+
+    for line in lines[1:]:
+        values = line.split(',')
         record = {}
-        for i in range(len(lines)):
-            record[head[i]] = line[i]
-        data.append(record)
-    return data
+
+        for i in range(len(names)):
+            record[names[i]] = values[i].strip()
+
+        records.append(record)
+
+    return records
 
 
 def parse_settings(lines):
-    records = {}
+    settings = {}
+    key = ''
+
     for line in lines:
-        if line[0] == '#':
+        line = line.split('#')[0].strip()
+
+        if line == '':
             continue
-        key, value = line.split(':')
-        records[key] = value.strip()
-    return records
-        
+
+        if line.startswith('- '):
+            value = line[2:].strip()
+
+            if value.isdigit():
+                value = int(value)
+            elif value.lower() == 'true' or value.lower() == 'yes':
+                value = True
+            elif value.lower() == 'false' or value.lower() == 'no':
+                value = False
+            else:
+                try:
+                    value = float(value.replace(',', '.'))
+                    if value.is_integer():
+                        value = int(value)
+                except ValueError:
+                    pass
+
+            settings[key].append(value)
+
+        else:
+            parts = line.split(':', 1)
+            key = parts[0].strip()
+            value = parts[1].strip()
+
+            if value == '':
+                settings[key] = []
+            else:
+                if value.isdigit():
+                    value = int(value)
+                elif value.lower() == 'true' or value.lower() == 'yes':
+                    value = True
+                elif value.lower() == 'false' or value.lower() == 'no':
+                    value = False
+                else:
+                    try:
+                        value = float(value.replace(',', '.'))
+                        if value.is_integer():
+                            value = int(value)
+                    except ValueError:
+                        pass
+
+                settings[key] = value
+
+    return settings
 
 
+def merge_by_key(rows, extra, key='id'):
+    result = []
+
+    for row in rows:
+        new_row = row.copy()
+
+        if key in row:
+            value = row[key]
+
+            if value in extra:
+                for name in extra[value]:
+                    if name not in new_row:
+                        new_row[name] = extra[value][name]
+
+        result.append(new_row)
+
+    return result
 
 
-
-
-
-
-
-
-yaml = [
-    "# отчёт", 
-    "title: Отчёт за март", 
-    "decimals: 1", 
-    "active: true", 
-    "columns:"]
-
-
-
-
-
-print(csv_to_records("id,город/n1,Азов/n2,Шахты"))
-
-
-print(parse_settings(yaml))
-# , "  - город", "  - цена"
+def records_to_json(records):
+    return json.dumps(records, ensure_ascii=False, indent=2, sort_keys=True)
