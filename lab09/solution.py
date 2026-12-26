@@ -17,3 +17,20 @@ def vector_report(values):
     }
 
 
+def change_vector(values):
+    val_copy = np.asarray(values).copy()
+    val_copy[2:5] = 99
+    val_copy[::2] = -1
+    return val_copy.tolist()
+
+
+def cap_above(values, limit):
+    val_copy = np.asarray(values).copy()
+    val_copy[val_copy > limit] = limit
+    return val_copy.tolist()
+
+
+def celsius_to_fahrenheit(values):
+    arr = np.asarray(values)
+    result = arr * 9 / 5 + 32
+    return result.tolist()
